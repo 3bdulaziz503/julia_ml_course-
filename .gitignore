@@ -1,0 +1,25 @@
+# Julia compiled files
+*.ji
+
+# Julia environments and local caches
+.local/
+.julia/
+
+# VS Code
+.vscode/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log

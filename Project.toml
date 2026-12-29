@@ -1,0 +1,8 @@
+
+name = "JuliaMLCourse"
+uuid = "6d4f2a81-9c73-4e15-a8b2-7f61d3c90542"
+authors = ["Julia ML Course"]
+version = "0.1.0"
+
+[compat]
+julia = "1.12"
