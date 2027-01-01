@@ -1,10 +1,11 @@
-
 # مسار تعلم الآلة باستخدام Julia
 
-مشروع تعليمي عربي مرافق لسلسلة
+مشروع تعليمي تطبيقي باللغة العربية، يرافق سلسلة
 [Tutorial Series 05 | Julia Machine Learning for Beginners](https://www.youtube.com/playlist?list=PLhQ2JMBcfAsi76O13sJzk4LXA_mu5sd9E).
 
 تتكون السلسلة من 11 درساً متاحاً في المسار الحالي، مع الحفاظ على ترقيم الحلقات الأصلي.
+
+يهدف المشروع إلى تحويل المفاهيم النظرية والرياضية إلى تطبيقات عملية باستخدام لغة Julia، مع توثيق التجارب والنتائج ومتابعة تطور المشروع باستخدام Git وGitHub.
 
 ## نواتج التعلم
 
@@ -14,7 +15,8 @@
 - بناء نماذج الانحدار والتصنيف والتجميع.
 - تقييم نتائج نماذج تعلم الآلة.
 - فهم مكونات الشبكات العصبية.
-- فهم عمليات MDP وQ-learning.
+- فهم عمليات Markov Decision Process (MDP) وQ-learning.
+- تنفيذ التجارب العملية وتحليل نتائجها باستخدام Julia.
 
 ## ترتيب الدروس
 
@@ -38,21 +40,40 @@
 
 ```text
 julia_ml_course/
+├── .gitignore
 ├── Project.toml
 ├── README.md
-├── .gitignore
 │
-├── lessons/
-│   └── README.md
-│
-├── src/
-│   └── linear_regression.jl
+├── data/
 │
 ├── experiments/
-├── data/
-├── tests/
-└── reports/
+│
+├── lessons/
+│   ├── Lesson 01 Training and Testing.jl
+│   ├── Lesson 02 Linear Regression.jl
+│   ├── lesson-01-introduction-to-machine-learning.md
+│   └── lesson-02-linear-regression.md
+│
+├── reports/
+│
+├── src/
+│   ├── gradient_descent.jl
+│   ├── linear_regression.jl
+│   ├── linear_regression_model.jl
+│   ├── linear_regression_mse.jl
+│   └── linear_regression_parameters.jl
+│
+└── tests/
 ```
+
+### تنظيم ملفات المشروع
+
+- `lessons/`: ملفات الدروس التعليمية وتوثيق المفاهيم والنتائج.
+- `src/`: التطبيقات البرمجية المنفصلة لكل تجربة.
+- `data/`: ملفات البيانات المستخدمة في التجارب.
+- `experiments/`: التجارب الإضافية.
+- `tests/`: اختبارات الكود.
+- `reports/`: التقارير والنتائج.
 
 ## بيئة العمل
 
@@ -62,35 +83,53 @@ julia_ml_course/
 
 يتطلب المسار Julia 1.9 أو أحدث.
 
-لتشغيل مثال الانحدار الخطي:
+### تشغيل التطبيقات
+
+تُنفذ الأوامر التالية من المجلد الرئيسي للمشروع.
+
+**Lesson 01 — Training and Testing**
 
 ```powershell
 julia --project=. src/linear_regression.jl
 ```
 
+**Lesson 02 — Linear Regression**
+
+```powershell
+julia --project=. src/linear_regression_parameters.jl
+julia --project=. src/linear_regression_mse.jl
+julia --project=. src/gradient_descent.jl
+julia --project=. src/linear_regression_model.jl
+```
+
 ## المكتبات
 
-سنضيف المكتبات تدريجياً حسب احتياجات الدروس.
+سيتم إضافة المكتبات تدريجياً حسب احتياجات الدروس والتطبيقات.
 
-من المكتبات المستخدمة أو المستهدفة:
+### مكتبات Julia القياسية
 
-- DataFrames.jl
-- CSV.jl
-- GLM.jl
-- StatsBase.jl
-- Plots.jl
-- Flux.jl
-- Clustering.jl
+- `Statistics`: العمليات الإحصائية وحساب المتوسط ومقاييس الخطأ.
+- `Random`: توليد الأعداد العشوائية والتحكم في البذور العشوائية.
+
+### المكتبات الخارجية المستخدمة أو المستهدفة
+
+- `DataFrames.jl`
+- `CSV.jl`
+- `GLM.jl`
+- `StatsBase.jl`
+- `Plots.jl`
+- `Flux.jl`
+- `Clustering.jl`
 
 ## منهجية الدراسة
 
-لكل درس:
+سيتم اتباع الخطوات التالية في كل درس:
 
 1. مشاهدة الفيديو التعليمي.
-2. شرح المفاهيم الرياضية والنظرية.
+2. دراسة المفاهيم النظرية والرياضية.
 3. تنفيذ التطبيق باستخدام Julia.
-4. تشغيل الاختبارات وتحليل النتائج.
-5. توثيق الدرس.
+4. تشغيل الأكواد والاختبارات والتحقق من النتائج.
+5. توثيق المفاهيم والتطبيقات والنتائج.
 6. حفظ التقدم باستخدام Git وGitHub.
 
 ## المشروع الختامي
@@ -110,6 +149,7 @@ julia --project=. src/linear_regression.jl
 
 ## لغة المشروع
 
-- الشروحات والتوثيق: العربية.
-- أسماء الملفات والمتغيرات والمصطلحات البرمجية: الإنجليزية.
+- ملف README: اللغة العربية.
+- توثيق الدروس بصيغة Markdown: اللغة الإنجليزية.
+- أسماء الملفات والمتغيرات والمصطلحات البرمجية: اللغة الإنجليزية.
 - الأكواد والتطبيقات: Julia.
